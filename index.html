@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple E-Commerce Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      color: #111827;
+    }
+    header {
+      background: #111827;
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    .cart { cursor: pointer; }
+    .login-btn { cursor: pointer; margin-left: 20px; }
+
+    main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+    .card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: transform .2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+    .card h3 { margin: 12px 0 6px; font-size: 18px; }
+    .card p { margin: 0; color: #6b7280; font-size: 14px; }
+    .price { font-weight: bold; margin: 8px 0; font-size: 16px; }
+    .btn { padding: 10px; border: none; border-radius: 8px; cursor: pointer; background: #2563eb; color: white; font-weight: 600; }
+    .btn:hover { background: #1e40af; }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      text-align: center;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    /* Login Modal Styles */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 1000; 
+      left: 0; top: 0; 
+      width: 100%; height: 100%; 
+      background: rgba(0,0,0,0.5); 
+      justify-content: center; 
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 350px;
+      max-width: 90%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .modal-content h2 {
+      margin: 0 0 20px;
+      font-size: 22px;
+      color: #2563eb;
+      text-align: center;
+    }
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .close {
+      float: right;
+      font-size: 20px;
+      cursor: pointer;
+      color: #555;
+    }
+    .login-submit {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .login-submit:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MyShop</h1>
+    <div style="display:flex; align-items:center;">
+      <div class="cart">🛒 Cart (<span id="cartCount">0</span>)</div>
+      <div class="login-btn" onclick="openModal()">🔑 Login</div>
+    </div>
+  </header>
+
+  <main>
+    <h2>Products</h2>
+    <div class="grid" id="productGrid">
+      <div class="card">
+        <img src="https://via.placeholder.com/300x180.png?text=Shoes" alt="Shoes">
+        <h3>Running Shoes</h3>
+        <p>Comfortable sports shoes for everyday wear.</p>
+        <div class="price">₹1499</div>
+        <button class="btn" onclick="addToCart('Running Shoes')">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x180.png?text=Headphones" alt="Headphones">
+        <h3>Wireless Headphones</h3>
+        <p>Noise-cancelling headphones with deep bass.</p>
+        <div class="price">₹2999</div>
+        <button class="btn" onclick="addToCart('Wireless Headphones')">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x180.png?text=Watch" alt="Watch">
+        <h3>Smart Watch</h3>
+        <p>Track your fitness and stay connected.</p>
+        <div class="price">₹1999</div>
+        <button class="btn" onclick="addToCart('Smart Watch')">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> MyShop. All rights reserved.
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Login</h2>
+      <input type="text" placeholder="Enter Email / Phone">
+      <input type="password" placeholder="Enter Password">
+      <button class="login-submit" onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <script>
+    let cartCount = 0;
+    function addToCart(item) {
+      cartCount++;
+      document.getElementById('cartCount').textContent = cartCount;
+      alert(item + ' added to cart!');
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Modal Functions
+    function openModal() {
+      document.getElementById('loginModal').style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById('loginModal').style.display = "none";
+    }
+    function login() {
+      alert("Login Successful! (Demo)");
+      closeModal();
+    }
+  </script>
+</body>
+</html>
